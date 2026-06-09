@@ -1,1 +1,18 @@
- 
+# Virtual env
+venv/
+
+# IDE
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# ChromaDB vector store
+chroma_rag/
+
+# Database
+*.db
