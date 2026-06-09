@@ -1,1 +1,9 @@
- 
+fastapi
+uvicorn
+streamlit
+langchain
+langchain-community
+sentence-transformers
+chromadb
+mem0ai
+pydantic
