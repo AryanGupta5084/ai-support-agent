@@ -7,3 +7,4 @@ sentence-transformers
 chromadb
 mem0ai
 pydantic
+langchain-groq
