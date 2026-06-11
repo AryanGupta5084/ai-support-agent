@@ -5,7 +5,7 @@ import requests
 API_URL = "http://backend:8000/api/tickets/"
 
 # Configures the Streamlit page
-st.set_page_config(page_title="AI Support Copilot", layout="wide")
+st.set_page_config(page_title="AI Support Copilot - CI/CD Live!", layout="wide")
 st.title("🤖 AI-Powered Customer Support Copilot")
 st.markdown("Automate context gathering and draft personalized responses using RAG, Mem0, and CRM Tool Calling.")
 
