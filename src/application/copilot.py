@@ -1,17 +1,19 @@
 from langchain_groq import ChatGroq
 from langchain.agents import AgentExecutor, create_tool_calling_agent
-from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from src.infrastructure.config import settings
 from src.infrastructure.tools import support_tools
 from src.infrastructure.rag import search_knowledge_base
 from src.infrastructure.memory import get_customer_memory, add_customer_memory
 
-# Initializing the ChatGroq LLM
+# Initialize the ChatGroq LLM
+# We use the fast llama3 model provided by Groq
 llm = ChatGroq(
     api_key=settings.GROQ_API_KEY, 
-    model_name="llama3-8b-8192"
+    model_name="llama-3.1-8b-instant"
 )
 
+# Create the master prompt for the AI Copilot
 prompt = ChatPromptTemplate.from_messages([
     ("system", """You are an expert AI customer support copilot. 
     Your goal is to draft a helpful, accurate, and polite response to a customer ticket.
@@ -28,9 +30,12 @@ prompt = ChatPromptTemplate.from_messages([
     Customer Memory:
     {memory}
     
-    Draft a response to the customer:""")
+    Draft a response to the customer:"""),
+    # This placeholder is required for the agent to store its tool-calling thoughts!
+    MessagesPlaceholder(variable_name="agent_scratchpad")
 ])
 
+# Construct the intelligent agent that has access to your CRM tools
 agent = create_tool_calling_agent(llm, support_tools, prompt)
 agent_executor = AgentExecutor(agent=agent, tools=support_tools, verbose=True)
 
@@ -41,13 +46,13 @@ def generate_draft_response(ticket_id: str, customer_id: str, message: str) -> s
     kb_results = search_knowledge_base(message)
     kb_context = "\n".join(kb_results)
     
-    # 2. Retrieve persistent memory for the specific customer
+    # 2. Retrieve persistent memory for this specific customer
     try:
         memory = get_customer_memory(customer_id)
     except Exception:
         memory = "No memory available."
     
-    # 3. Run the AI Agent
+    # 3. Run the AI Agent (It will automatically use tools if needed!)
     result = agent_executor.invoke({
         "ticket_message": message,
         "customer_id": customer_id,
@@ -57,23 +62,10 @@ def generate_draft_response(ticket_id: str, customer_id: str, message: str) -> s
     
     final_draft = result['output']
     
-    # 4. Save the new interaction to Mem0 so the AI remembers it next time
+    # 4. Save this new interaction to Mem0 so the AI remembers it next time
     try:
         add_customer_memory(customer_id, f"Customer asked: {message}. Agent replied: {final_draft}")
     except Exception:
-        pass
+        pass 
         
     return final_draft
-
-# Quick test script
-if __name__ == "__main__":
-    print("Testing the Copilot Orchestrator...")
-    try:
-        test_draft = generate_draft_response(
-            ticket_id="TKT-100", 
-            customer_id="CUST-001", 
-            message="Hi, I am Alice. How long do I have to ask for a refund? Also, can you check my billing tier?"
-        )
-        print(f"\n=== GENERATED DRAFT ===\n{test_draft}\n=======================")
-    except Exception as e:
-        print(f"Test failed. Make sure you have a valid GROQ_API_KEY in your .env file! Error: {e}")
