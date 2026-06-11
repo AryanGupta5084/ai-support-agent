@@ -13,6 +13,7 @@ __pycache__/
 
 # ChromaDB vector store
 chroma_rag/
+chroma_mem0/
 
 # Database
 *.db
