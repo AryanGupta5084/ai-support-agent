@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: support_backend
+    ports:
+      - "8000:8000"
+    command: uvicorn src.presentation.main:app --host 0.0.0.0 --port 8000
+    env_file:
+      - .env
+    volumes:
+      - ./src:/app/src
+      - ./support.db:/app/support.db
+
+  frontend:
+    build: .
+    container_name: support_frontend
+    ports:
+      - "8501:8501"
+    command: streamlit run src/presentation/app.py --server.address=0.0.0.0
+    env_file:
+      - .env
+    depends_on:
+      - backend
+    volumes:
+      - ./src:/app/src
