@@ -39,7 +39,7 @@ The **AI Support Copilot** reduces the time support agents spend researching cus
 The project adheres to a strict, layered architecture to ensure separation of concerns, scalability, and maintainability.
 
 <p align="center">
-  <img src="assets/architecture.png" alt="System Architecture" width="1200">
+  <img src="assets\System Architecture.png" alt="System Architecture" width="1200">
 </p>
 
 The architecture follows a layered design consisting of Presentation, Application, Infrastructure, Domain, and Data Store layers.
@@ -125,7 +125,7 @@ ai-support-agent/
 The backend is powered by FastAPI, offering interactive documentation via Swagger UI (`/docs`).
 
 <p align="center">
-  <img src="assets/fastapi-ui.png" alt="FastAPI Swagger UI" width="1200">
+  <img src="assets\FastAPI UI.png" alt="FastAPI Swagger UI" width="1200">
 </p>
 
 The backend exposes REST APIs for ticket management and AI draft generation. Interactive API testing is available through Swagger UI.
@@ -145,7 +145,7 @@ The backend exposes REST APIs for ticket management and AI draft generation. Int
 ### Example cURL Request
 
 <p align="center">
-  <img src="assets/response.png" alt="AI Generated Response" width="1200">
+  <img src="assets\Response.png" alt="AI Generated Response" width="1200">
 </p>
 
 The generated response contains personalized information retrieved from customer memory, CRM records, and company policies.
@@ -157,7 +157,7 @@ The generated response contains personalized information retrieved from customer
 The frontend is built with **Streamlit**, providing a clean and intuitive dashboard for support agents.
 
 <p align="center">
-  <img src="assets/dashboard.png" alt="Streamlit Dashboard" width="1200">
+  <img src="assets\Streamlit Dashboard.png" alt="Streamlit Dashboard" width="1200">
 </p>
 
 The support agent can enter a customer query and generate a contextual AI draft response using RAG, Mem0, and CRM tool calling.
